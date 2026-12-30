@@ -225,7 +225,7 @@ nnoremap	#		#zz
 :ia	pfbn	printf "%b\n"
 :ia	todo	TODO
 :ia	comblk	# ---------------------------------------------------------------------------
-":ab	shebang	#! /bin/bash
+:ia	shebang	#!/usr/bin/env bash
 " EndAbbreviations
 "}}}
 " Netrw"{{{

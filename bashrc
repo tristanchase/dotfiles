@@ -123,10 +123,16 @@ function __updates_icon__ {
 	fi
 }
 
+# Add a reminder if any git repos need attention
+function __gits_icon__ {
+	if [[ -x $HOME/bin/show-gits ]]; then
+		$HOME/bin/show-gits --icon
+	fi
+}
 
 # Prompt
 if [ "$color_prompt" = yes ]; then
-	PS1='$?:${debian_chroot:+($debian_chroot)}'$bold_red'$(__reboot_icon__)'$bold_white'$(__updates_icon__)'$bold_magenta'[$TMUX_PANE/$TOPLVL/$SHLVL]'$bold_green'\u@\h'$reset':'$bold_blue'\w'$bold_cyan'$(__git_prompt__)'$reset'\n'$COLOR_DEFAULT'\$ '
+	PS1='$?:${debian_chroot:+($debian_chroot)}'$bold_red'$(__reboot_icon__)'$bold_white'$(__updates_icon__)'$bold_orange'$(__gits_icon__)'$bold_magenta'[$TMUX_PANE/$TOPLVL/$SHLVL]'$bold_green'\u@\h'$reset':'$bold_blue'\w'$bold_cyan'$(__git_prompt__)'$reset'\n'$COLOR_DEFAULT'\$ '
 else
 	PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w$(__git_ps1 " (%s)")\$ '
 fi
